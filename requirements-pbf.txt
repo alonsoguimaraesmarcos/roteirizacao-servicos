@@ -1,0 +1,31 @@
+# Suporte a leitura de arquivo .osm.pbf REAL (ex.: extrato do Geofabrik),
+# usado por `RoadNetworkDistanceProvider(pbf_path=...)`. Instale ISSO ALÉM
+# de `requirements.txt` (pip install -r requirements.txt -r requirements-pbf.txt).
+#
+# Versão travada e testada em conjunto com o `requirements.txt` deste
+# projeto (mesmo numpy/pandas/shapely — dry-run de resolução de
+# dependências confirmado sem conflito).
+#
+# ATENÇÃO WINDOWS: `pyrosm` depende de `cykhash`, que só publica sdist (não
+# publica wheel pré-compilada) para Windows no PyPI — instalar via pip aqui
+# EXIGE um compilador C/C++ instalado (Microsoft C++ Build Tools:
+# https://visualstudio.microsoft.com/visual-cpp-build-tools/). Sem isso, o
+# `pip install` falha com "Microsoft Visual C++ 14.0 or greater is
+# required". Se preferir não instalar as Build Tools (~vários GB), use
+# `environment-pbf.yml` com conda/mamba em vez deste arquivo — o
+# conda-forge já publica `cykhash` pré-compilado para Windows (win-64).
+#
+# Em Linux/macOS este arquivo funciona normalmente com pip puro (não há
+# problema de wheel nessas plataformas).
+geopandas==1.1.4
+pyrosm==0.13.1
+
+# Dependências transitivas de geopandas/pyrosm travadas explicitamente por
+# reprodutibilidade (evita que uma atualização silenciosa de uma delas
+# quebre a leitura do PBF):
+cykhash==2.0.1          # <- o pacote sem wheel Windows, ver nota acima
+pyogrio==0.13.0
+pyproj==3.7.2
+python-rapidjson==1.23
+protobuf==6.33.6
+certifi==2026.7.22

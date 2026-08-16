@@ -1,0 +1,59 @@
+# Núcleo. Versões travadas (==) para reprodutibilidade — essa combinação
+# exata foi resolvida e testada em conjunto (sem conflito de dependências)
+# e TODOS os pacotes abaixo publicam wheel pré-compilada para Windows
+# (cp311, win_amd64) no PyPI — nenhum precisa de compilador C/C++
+# instalado. Se você usa uma versão de Python diferente de 3.11, confirme a
+# disponibilidade de wheel antes de travar as versões (ex.:
+# `pip download <pacote>==<versão> --no-deps --only-binary=:all:
+# --python-version <sua_versão> --platform win_amd64`).
+pandas==3.0.2
+numpy==2.4.4
+networkx==3.6.1
+scipy==1.17.1
+matplotlib==3.10.9
+scikit-learn==1.8.0   # DBSCAN + BallTree (seleção de sementes, ver seeds.py)
+shapely==2.1.2         # checagem de cruzamento de rotas (geometry.py)
+folium==0.20.0          # mapas interativos HTML para conferência visual das rotas
+openpyxl==3.1.5          # leitura de planilha .xlsx (routeopt.data.load_clients_excel)
+
+# Motor de otimização (padrão): solver de roteamento (Fase 1) + CP-SAT (Fase 2)
+ortools==9.15.6755
+
+# API pública do OSM/OSRM em tempo real (routeopt.distances.LiveOSMDistanceProvider)
+# — NÃO é o método padrão do run_demo.py atual (que usa malha viária REAL
+# via .osm.pbf, ver bloco abaixo), mas fica disponível como alternativa. Só
+# faz requisições de fato se Config.habilitar_osm_live_api=True (desligado
+# por padrão — ver a política de uso na docstring da classe antes de usar).
+requests==2.33.1
+
+# Dev / testes
+pytest==9.1.1
+
+# ---------------------------------------------------------------------------
+# Leitura de arquivo .osm.pbf REAL (ex.: extrato do Geofabrik) — É o método
+# padrão de `run_demo.py` atualmente (routeopt.distances.RoadNetworkDistanceProvider
+# com um arquivo .osm.pbf local), mas NÃO está incluído aqui de propósito —
+# ver por quê logo abaixo. A suíte de testes NÃO precisa disso (usa a malha
+# viária sintética via `RoadNetworkDistanceProvider.from_graph`).
+#
+# Para rodar `run_demo.py` como está, instale TAMBÉM o suporte a PBF, por
+# um dos dois caminhos:
+#
+#   - Linux/macOS, ou Windows com "Microsoft C++ Build Tools" instalado:
+#       pip install -r requirements.txt -r requirements-pbf.txt
+#
+#   - Windows sem compilador instalado (RECOMENDADO — evita a instalação
+#     pesada das Build Tools): crie o ambiente com conda-forge (Miniforge),
+#     que já publica binário pronto para todas essas dependências. Isso
+#     SUBSTITUI este requirements.txt (o environment-pbf.yml já inclui o
+#     núcleo inteiro) — não precisa rodar os dois.
+#       conda env create -f environment-pbf.yml
+#       conda activate routeopt-pbf
+#
+# Motivo de não incluir aqui: `pyrosm` depende de `cykhash`, que não
+# publica wheel para Windows no PyPI (só sdist — exige compilador) — manter
+# esse grupo separado deixa o núcleo (este arquivo) 100% instalável via pip
+# puro em qualquer SO, mesmo para quem só quer rodar os testes. Ver
+# `requirements-pbf.txt`, `environment-pbf.yml` e a seção "Instalação" do
+# README para os detalhes completos.
+# ---------------------------------------------------------------------------

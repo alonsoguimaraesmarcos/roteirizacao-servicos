@@ -1,0 +1,47 @@
+# Ambiente conda/mamba para quem vai carregar um arquivo .osm.pbf REAL no
+# WINDOWS sem instalar um compilador C/C++. Use isto EM VEZ de
+# requirements.txt + requirements-pbf.txt (não misture os dois métodos no
+# mesmo ambiente).
+#
+# Por quê: `pyrosm` depende de `cykhash`, que não publica wheel para
+# Windows no PyPI (só sdist, exige compilador) — mas o canal conda-forge
+# publica `cykhash` e `pyrosm` já pré-compilados para win-64, então o
+# conda resolve o problema sem precisar instalar as "Microsoft C++ Build
+# Tools".
+#
+# Uso:
+#   conda env create -f environment-pbf.yml
+#   conda activate routeopt-pbf
+#   python run_demo.py   (ou troque o provider para RoadNetworkDistanceProvider(pbf_path=...))
+#
+# Nota sobre as versões: `python`, `pyrosm` e `geopandas` estão travados
+# (versões confirmadas disponíveis para win-64/Python 3.11 no conda-forge,
+# e testadas em conjunto com o restante do projeto). As demais dependências
+# científicas (numpy/pandas/scipy/shapely/...) foram deixadas SEM versão
+# travada de propósito: são resolvidas pelo próprio solver do conda junto
+# com pyrosm/geopandas, que é exatamente o problema que o conda existe para
+# resolver — travar manualmente todas elas aqui arrisca o solver falhar por
+# excesso de restrições (a versão exata que uma build do conda-forge foi
+# compilada contra pode diferir por um patch da versão do PyPI). `ortools`
+# não é bem suportado no conda-forge para Windows, por isso entra via `pip:`
+# no fim, com a MESMA versão travada de `requirements.txt`.
+name: routeopt-pbf
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - scipy
+  - networkx
+  - matplotlib
+  - scikit-learn
+  - shapely
+  - folium
+  - openpyxl
+  - geopandas=1.1.4
+  - pyrosm=0.13.1
+  - pytest
+  - pip
+  - pip:
+      - ortools==9.15.6755

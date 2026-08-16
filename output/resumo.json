@@ -1,0 +1,17 @@
+{
+  "estrategia_escolhida": "or_tools",
+  "n_equipes": 3,
+  "total_servicos": 30,
+  "total_km": 6.22,
+  "total_valor_esperado": 15352.03,
+  "total_custo_deslocamento": 93.24,
+  "total_valor_liquido": 15258.77,
+  "completude_media_pct": 100.0,
+  "comparativo_cenarios": {
+    "or_tools": {
+      "valor_total": 15352.03,
+      "completude_media_pct": 100.0,
+      "km_total": 6.22
+    }
+  }
+}

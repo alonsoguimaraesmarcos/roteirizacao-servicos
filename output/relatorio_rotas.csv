@@ -1,0 +1,4 @@
+equipe,veiculo,n_servicos,completude_pct,km_percorridos,valor_esperado_total,divida_total,custo_deslocamento,valor_liquido,ucs
+EQ-01-CARRO,carro,10,100.0,1.83,5054.08,8423.46,27.46,5026.61,"[np.int64(609), np.int64(576), np.int64(556), np.int64(869), np.int64(293), np.int64(322), np.int64(429), np.int64(385), np.int64(878), np.int64(582)]"
+EQ-02-CARRO,carro,10,100.0,1.76,5184.55,8640.91,26.38,5158.16,"[np.int64(36), np.int64(58), np.int64(480), np.int64(384), np.int64(976), np.int64(658), np.int64(6), np.int64(426), np.int64(116), np.int64(417)]"
+EQ-03-MOTO,moto,10,100.0,2.63,5113.4,8522.34,39.4,5074.0,"[np.int64(15), np.int64(714), np.int64(155), np.int64(229), np.int64(804), np.int64(998), np.int64(695), np.int64(963), np.int64(308), np.int64(129)]"
